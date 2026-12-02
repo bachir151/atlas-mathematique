@@ -1,12 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LessonCard from '../components/LessonCard.astro';
-import { lessons } from '../data/catalog';
+import { domains, lessons } from '../data/catalog';
 ---
 <Layout title="La bibliothèque">
   <section class="page-heading wrap"><p class="eyebrow">À votre rythme</p><h1>La <em>bibliothèque.</em></h1><p>Une première manipulation à explorer, et des emplacements pour les cours à venir.</p></section>
   <section class="wrap library" aria-label="Catalogue des cours" data-library>
-    <div class="library-toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Rechercher un cours</span><input type="search" name="search" placeholder="Rechercher un cours…" data-search autocomplete="off" disabled /></label><label class="domain-field"><span class="sr-only">Filtrer par domaine</span><select data-domain disabled><option value="all">Tous les domaines</option><option>Algèbre</option><option>Géométrie</option><option>Analyse</option></select></label></div>
+    <div class="library-toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Rechercher un cours</span><input type="search" name="search" placeholder="Rechercher un cours…" data-search autocomplete="off" disabled /></label><label class="domain-field"><span class="sr-only">Filtrer par domaine</span><select data-domain disabled><option value="all">Tous les domaines</option>{domains.map(domain => <option>{domain}</option>)}</select></label></div>
     <p class="result-count" data-result-count role="status">{lessons.length} résultats</p>
     <div class="lesson-grid">{lessons.map(lesson => <LessonCard lesson={lesson} />)}</div>
     <div class="empty-state" data-empty hidden><span aria-hidden="true">∅</span><h2>Aucun cours trouvé</h2><p>Essayez un autre titre ou un autre domaine.</p><button class="button secondary" data-clear type="button">Effacer les filtres</button></div>

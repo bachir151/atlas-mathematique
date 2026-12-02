@@ -27,6 +27,7 @@ export const atlasNodes: readonly AtlasNode[] = [
   { id: 'geometrie', label: 'Géométrie', position: [1.7, 0.3, -0.4], color: '#33594b', href: '/cours/mediatrices-reflexions/' },
   { id: 'analyse', label: 'Analyse', position: [0.8, -1.3, 0.6], color: '#77634b', href: '/cours/suites-geometriques-sommes-infinies/' },
   { id: 'topologie', label: 'Topologie', position: [-1.1, -1.25, -0.5], color: '#586879' },
+  { id: 'informatique', label: 'Informatique', position: [1.85, -0.75, -0.9], color: '#5e5a7d', href: '/cours/calculabilite-arret/' },
 ];
 
 // No scientific links are invented for this prototype. Validated entries can be

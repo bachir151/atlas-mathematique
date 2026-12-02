@@ -11,9 +11,9 @@ Construire une plateforme pédagogique immersive autour des mathématiques : acc
 ## Gouvernance et rôles
 - **Utilisateur — direction du projet :** décide des orientations et autorise explicitement créations, modifications, commandes ayant un effet sur les fichiers, commits et publications.
 - **Claude — développeur :** conçoit l'architecture technique, écrit et maintient le code, développe les interfaces et les expériences, intègre les contenus fournis par Codex, exécute les tests et corrige les bugs dans le périmètre autorisé.
-- **Codex — rédacteur des contenus mathématiques :** conçoit la progression pédagogique et rédige les leçons, définitions, énoncés, démonstrations, exercices, corrections et connexions interdisciplinaires à soumettre à l'utilisateur.
+- **Codex — rédacteur des contenus mathématiques et informatiques :** conçoit la progression pédagogique et rédige les leçons (mathématiques et parcours Informatique), définitions, énoncés, démonstrations, exercices, corrections et connexions interdisciplinaires à soumettre à l'utilisateur.
 
-Cette répartition remplace les rôles précédents. Aucun rôle de relecteur, aucun audit ni contre-audit entre agents n'est prévu. Claude développe ; Codex rédige les contenus mathématiques.
+Cette répartition remplace les rôles précédents. Aucun rôle de relecteur, aucun audit ni contre-audit entre agents n'est prévu. Claude développe ; Codex rédige les contenus mathématiques et informatiques.
 
 ## Règle d'autorisation (prioritaire)
 1. **Avant toute création, modification, suppression ou renommage de fichier dans le projet, disposer d'une autorisation explicite de l'utilisateur dans le périmètre concerné.** Une demande d'analyse ou de proposition ne vaut pas autorisation de modifier. Ne pas redemander un accord déjà donné pour ce périmètre.
@@ -23,7 +23,7 @@ Cette répartition remplace les rôles précédents. Aucun rôle de relecteur, a
 5. Une autorisation est limitée à son périmètre annoncé. En cas de doute, présenter le changement envisagé et demander une décision.
 
 ## Contenus mathématiques et intégration
-La **rédaction des contenus mathématiques et pédagogiques appartient à Codex** : définitions, énoncés, démonstrations, exercices, corrections, interprétations historiques ou philosophiques, exemples mathématiques et textes explicatifs. L'utilisateur décide de leur validation.
+La **rédaction des contenus mathématiques, informatiques et pédagogiques appartient à Codex** (décision de la direction du 1er décembre 2026 pour le parcours Informatique) : définitions, énoncés, démonstrations, exercices, corrections, interprétations historiques ou philosophiques, exemples mathématiques et textes explicatifs. L'utilisateur décide de leur validation.
 
 Codex doit :
 - rédiger des contenus rigoureux, avec des hypothèses explicites, des démonstrations complètes et des références vérifiables lorsqu'elles sont nécessaires ;
@@ -35,7 +35,7 @@ Codex doit :
 Claude doit :
 - intégrer fidèlement les contenus fournis par Codex et validés par l'utilisateur, sans en modifier le sens ni compléter les passages manquants ;
 - utiliser des emplacements provisoires explicites lorsque les contenus manquent ;
-- transmettre à Codex toute question mathématique qui bloque l'implémentation ;
+- transmettre à Codex toute question mathématique ou informatique qui bloque l'implémentation ;
 - séparer les contenus des composants de rendu ;
 - prendre en charge le code, la présentation, les libellés techniques, les tests et les corrections techniques autorisés.
 
@@ -66,7 +66,7 @@ Claude doit :
 - Éviter les dépendances inutiles et les ajouts hors périmètre.
 
 ## Organisation du travail
-- L'utilisateur confie les tâches de développement à Claude et les tâches de rédaction mathématique à Codex.
+- L'utilisateur confie les tâches de développement à Claude et les tâches de rédaction mathématique et informatique à Codex.
 - Codex fournit les textes et les objectifs pédagogiques ; Claude les intègre après validation de l'utilisateur.
 - Les anciens cycles de relecture, d'audit et de contre-audit sont abandonnés. Ne pas lancer l'ancien script d'audit Claude dans ce fonctionnement.
 - Les tests techniques font partie du travail de développement de Claude.

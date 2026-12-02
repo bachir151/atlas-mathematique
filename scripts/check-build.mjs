@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 
 const output = resolve('dist');
-const pages = ['index.html', 'atlas/index.html', 'bibliotheque/index.html', 'cours/groupes-rotations/index.html', 'cours/mediatrices-reflexions/index.html', 'cours/suites-geometriques-sommes-infinies/index.html', 'cours/sous-groupes-entiers/index.html', 'cours/groupes-cycliques/index.html', 'cours/morphismes-isomorphismes/index.html', 'cours/groupes-quotients/index.html', 'cours/permutations-cycles/index.html', 'cours/actions-orbites-stabilisateurs/index.html', 'cours/lagrange-conjugaison/index.html', 'cours/anneaux-corps/index.html', 'cours/ideaux-multiples/index.html', 'cours/anneaux-quotients-morphismes/index.html', 'cours/polynomes-division-racines/index.html', 'cours/irreductibilite-polynomes/index.html', 'cours/corps-finis/index.html', 'experiences/p5/index.html', '404.html'];
+const pages = ['index.html', 'atlas/index.html', 'bibliotheque/index.html', 'cours/groupes-rotations/index.html', 'cours/mediatrices-reflexions/index.html', 'cours/suites-geometriques-sommes-infinies/index.html', 'cours/sous-groupes-entiers/index.html', 'cours/groupes-cycliques/index.html', 'cours/morphismes-isomorphismes/index.html', 'cours/groupes-quotients/index.html', 'cours/permutations-cycles/index.html', 'cours/actions-orbites-stabilisateurs/index.html', 'cours/lagrange-conjugaison/index.html', 'cours/anneaux-corps/index.html', 'cours/ideaux-multiples/index.html', 'cours/anneaux-quotients-morphismes/index.html', 'cours/polynomes-division-racines/index.html', 'cours/irreductibilite-polynomes/index.html', 'cours/corps-finis/index.html', 'cours/calculabilite-arret/index.html', 'cours/theorie-information/index.html', 'cours/optimisation-descente-gradient/index.html', 'experiences/p5/index.html', '404.html'];
 let references = 0;
 
 for (const page of pages) {
@@ -153,12 +153,14 @@ if (page.includes('actions-orbites-stabilisateurs')) {
     }
   }
   if (page.startsWith('bibliotheque/')) {
-    assert.equal(doc.querySelectorAll('[data-lesson-id]').length, 16);
-    assert.deepEqual([...doc.querySelectorAll('select option')].map(option => option.textContent), ['Tous les domaines', 'Algèbre', 'Géométrie', 'Analyse']);
+    assert.equal(doc.querySelectorAll('[data-lesson-id]').length, 19);
+    assert.deepEqual([...doc.querySelectorAll('select option')].map(option => option.textContent), ['Tous les domaines', 'Algèbre', 'Géométrie', 'Analyse', 'Informatique']);
+    assert.deepEqual([...doc.querySelectorAll('.tone-tape .lesson-number')].map(number => number.textContent.trim()), ['I1 /', 'I2 /', 'I3 /'], 'Leçons informatiques dans l’ordre');
+    assert.deepEqual([...doc.querySelectorAll('.tone-tape a.card-link')].map(link => link.getAttribute('href')), ['/cours/calculabilite-arret/', '/cours/theorie-information/', '/cours/optimisation-descente-gradient/'], 'Leçons informatiques reliées');
   }
   if (page.startsWith('atlas/')) {
-    assert.equal(doc.querySelectorAll('[data-map] [data-node]').length, 5);
-    assert.equal(doc.querySelectorAll('.atlas-node-list [data-node]').length, 5);
+    assert.equal(doc.querySelectorAll('[data-map] [data-node]').length, 6);
+    assert.equal(doc.querySelectorAll('.atlas-node-list [data-node]').length, 6);
   }
   if (page.startsWith('experiences/p5/')) {
     assert.equal(doc.querySelectorAll('p5-experience').length, 2, 'Deux instances intégrées depuis MDX');

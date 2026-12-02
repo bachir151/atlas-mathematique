@@ -21,8 +21,9 @@ const lessons = defineCollection({
     // Optional two-part display title: "lead" then an emphasised line.
     heading: z.object({ lead: z.string().trim().min(1), emphasis: z.string().trim().min(1).optional() }).optional(),
     summary: z.string().trim().min(1),
-    domain: z.enum(['Algèbre', 'Géométrie', 'Analyse']),
-    number: z.string().regex(/^\d{2}$/, 'Numéro sur deux chiffres, par exemple "02"'),
+    domain: z.enum(['Algèbre', 'Géométrie', 'Analyse', 'Informatique']),
+    // Mathematics: two digits ("02"); computer science: "I" then a number ("I1").
+    number: z.string().regex(/^(\d{2}|I[1-9]\d?)$/, 'Numéro sur deux chiffres ("02") ou, en informatique, "I" suivi d’un nombre ("I1")'),
     breadcrumb: z.string().trim().min(1).optional(),
     status: z.enum(['placeholder', 'draft', 'validated']),
     validation: z.string().trim().min(1).optional(),

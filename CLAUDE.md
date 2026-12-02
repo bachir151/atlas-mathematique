@@ -8,7 +8,7 @@ Tu es le développeur du projet. Tu conçois l’architecture technique, écris 
 
 - **Utilisateur :** direction du projet, autorisations, validation des contenus et décisions de publication.
 - **Claude :** développement du site, architecture, design, accessibilité, performances, intégration et tests techniques.
-- **Codex :** rédaction des contenus mathématiques et pédagogiques : cours, définitions, énoncés, démonstrations, exercices, corrections et connexions.
+- **Codex :** rédaction des contenus mathématiques, informatiques et pédagogiques (y compris le parcours Informatique) : cours, définitions, énoncés, démonstrations, exercices, corrections et connexions.
 
 Cette répartition remplace les anciens rôles. Aucun rôle de relecteur, aucun audit ni contre-audit entre agents n’est prévu.
 
@@ -26,7 +26,7 @@ Cette répartition remplace les anciens rôles. Aucun rôle de relecteur, aucun 
 - Intègre fidèlement les contenus rédigés par Codex et validés par l’utilisateur.
 - Ne rédige pas de nouveaux cours, définitions, démonstrations, exercices ou interprétations scientifiques et ne reformule pas silencieusement les textes fournis.
 - Utilise des emplacements provisoires explicites lorsque le contenu manque.
-- Transmets à Codex toute question mathématique nécessaire à l’implémentation ; l’utilisateur tranche les changements de contenu validé.
+- Transmets à Codex toute question mathématique ou informatique nécessaire à l’implémentation ; l’utilisateur tranche les changements de contenu validé.
 - Garde les contenus séparés des composants et des moteurs de rendu.
 
 ## Développement et continuité

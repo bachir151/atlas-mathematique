@@ -1,0 +1,243 @@
+---
+title: "Optimisation & descente de gradient"
+heading:
+  lead: "Optimisation &"
+  emphasis: "descente de gradient."
+summary: "Formuler un minimum, distinguer local et global, puis comprendre comment le pas gouverne une descente de gradient."
+domain: "Informatique"
+number: "I3"
+breadcrumb: "Optimisation"
+status: "validated"
+validation: "Décision de la direction du projet, 2 décembre 2026 (« je valide les trois leçons, publie-les » ; figures à développer séparément)"
+companion: false
+sections:
+  - { id: "exploration", label: "Exploration" }
+  - { id: "cours", label: "Le cours" }
+  - { id: "demonstration", label: "Démonstration" }
+  - { id: "preuve-integrale", label: "Preuve intégrale" }
+  - { id: "connexions", label: "Connexions" }
+  - { id: "exercices", label: "Exercices" }
+  - { id: "reconstruction", label: "À reconstruire" }
+---
+
+<CourseSection id="exploration" eyebrow="01 / Exploration" title="Descendre suffit-il à atteindre le fond ?">
+
+**Pour commencer :** savoir calculer une dérivée, développer un carré et manipuler une suite géométrique, comme dans la leçon 03. La partie à plusieurs variables suppose les dérivées partielles et le gradient, rappelés ici. La preuve principale se contente d’une variable et de calculs algébriques.
+
+Cherchons le minimum de $f(x)=(x-2)^2$ sur $\mathbb{R}$. Le carré est toujours positif ou nul : le minimum vaut $0$, atteint uniquement en $x=2$. Imaginons pourtant que nous ne connaissions pas ce point et que nous avancions à partir de $x_0=0$ selon la règle
+
+$$
+x_{k+1}=x_k-\eta f'(x_k),\qquad k=0,1,2,\ldots,
+$$
+
+où $\eta>0$ est le **pas**, fixé à l’avance. Ici $f'(x)=2(x-2)$.
+
+Avec $\eta=1/4$, les premiers points sont $0$, $1$, $3/2$, $7/4$ : ils se rapprochent de $2$. Avec $\eta=1$, ils alternent entre $0$ et $4$. Avec $\eta=3/2$, ils commencent par $0$, $6$, $-6$ : leur distance à $2$ grandit. Ces essais suggèrent que le choix du pas importe. Ils ne prouvent pas à eux seuls ce qui arrive à tous les départs ni pour tous les pas.
+
+</CourseSection>
+
+<CourseSection id="cours" eyebrow="02 / Le cours" title="Définir ce que l’on cherche et comment avancer">
+
+<Definition number="1" name="Problème et minimum">
+
+Soient un ensemble admissible non vide $D$ et une fonction objectif $f:D\to\mathbb{R}$. **Minimiser** $f$ sur $D$ consiste à chercher un point $x_\star\in D$ tel que $f(x_\star)\leq f(x)$ pour tout $x\in D$. Le nombre $f(x_\star)$ est alors le minimum global, et $x_\star$ un minimiseur global. Il peut y avoir plusieurs minimiseurs ou aucun : sur $D=(0,1)$, la fonction $f(x)=x$ n’atteint pas sa borne inférieure $0$.
+
+Si $D\subseteq\mathbb{R}^n$, un minimum local en $x_\star$ signifie qu’il existe $r>0$ tel que $f(x_\star)\leq f(x)$ pour tout $x\in D$ à distance inférieure à $r$ de $x_\star$. Tout minimum global est local, mais la réciproque est fausse en général. Les contraintes font partie du problème : le minimum de $x^2$ sur $[1,2]$ est atteint en $1$, alors que son minimum sur $\mathbb{R}$ est atteint en $0$.
+
+</Definition>
+
+<Example name="Un minimum local qui n’est pas global">
+
+Prenons $D=[-2,-1]\cup[0,1]$ et $h(x)=x$. Le point $0$ est un minimum local sur $D$ : les points admissibles suffisamment proches de $0$ sont positifs ou nuls. Pourtant $-2$ est le minimum global. Le domaine n’est pas convexe ; la proposition suivante explique pourquoi cela compte.
+
+</Example>
+
+<Definition number="2" name="Convexité">
+
+Un ensemble $D\subseteq\mathbb{R}^n$ est **convexe** si, pour tous $x,y\in D$ et tout $t\in[0,1]$, le point $(1-t)x+ty$ appartient à $D$. Une fonction $f:D\to\mathbb{R}$ est convexe si, de plus,
+
+$$
+f((1-t)x+ty)\leq(1-t)f(x)+tf(y)
+$$
+
+pour tous ces $x,y,t$. Géométriquement, sur chaque segment admissible, le graphe reste sous la corde qui joint ses extrémités.
+
+</Definition>
+
+<Theorem kind="Proposition" number="1" name="Un minimum local convexe est global">
+
+Si $D$ et $f$ sont convexes, tout minimum local de $f$ sur $D$ est global.
+
+</Theorem>
+
+**Preuve.** Soit $x_\star$ un minimum local et supposons qu’un $y\in D$ vérifie $f(y)<f(x_\star)$. Pour tout $t\in(0,1]$, la convexité donne $f((1-t)x_\star+ty)<f(x_\star)$. Ces points admissibles tendent vers $x_\star$ quand $t$ tend vers $0$, ce qui contredit le minimum local. Donc aucun tel $y$ n’existe. Cette proposition ne garantit ni l’existence ni l’unicité d’un minimum.
+
+<Definition number="3" name="Descente de gradient">
+
+Pour une fonction différentiable $f:\mathbb{R}^n\to\mathbb{R}$, le gradient $\nabla f(x)$ est le vecteur de ses dérivées partielles en $x$. À partir de $x_0\in\mathbb{R}^n$ et d’un pas fixe $\eta>0$, la descente de gradient produit
+
+$$
+x_{k+1}=x_k-\eta\nabla f(x_k).
+$$
+
+En une variable, le gradient est simplement $f'$. Au voisinage d’un point, la différentiabilité donne $f(x+h)=f(x)+\nabla f(x)\cdot h+o(\|h\|)$. Si le gradient est non nul, la direction $-\nabla f(x)$ diminue donc $f$ pour un déplacement suffisamment petit. Cela ne garantit pas qu’un pas donné soit suffisamment petit, ni que les itérés convergent.
+
+</Definition>
+
+Un point où $\nabla f=0$ est dit **stationnaire**. Un minimum local d’une fonction différentiable sur tout $\mathbb{R}^n$ est stationnaire : en chaque coordonnée, les taux d’accroissement à droite et à gauche imposent une dérivée partielle nulle. La réciproque échoue : $f(x)=-x^2$ est stationnaire en $0$, qui est un maximum. Sur un domaine contraint, même la nécessité peut échouer au bord, comme pour $x^2$ sur $[1,2]$.
+
+<Theorem kind="Théorème" number="2" name="Une descente quadratique entièrement calculable">
+
+Soient $a>0$, $b\in\mathbb{R}$, $f(x)=\frac a2(x-b)^2$, $x_0\in\mathbb{R}$ et $\eta>0$. Pour chaque entier $k\geq0$, la descente à pas fixe vérifie
+
+$$
+x_k-b=(1-\eta a)^k(x_0-b).
+$$
+
+Le minimum global unique est $b$. Si $x_0\ne b$, les itérés convergent vers $b$ exactement lorsque $0<\eta<2/a$. Au pas $\eta=1/a$, ils atteignent $b$ dès la première étape. Au pas $\eta=2/a$, ils alternent sans converger ; pour $\eta>2/a$, leur distance à $b$ tend vers l’infini. Si $x_0=b$, tous les itérés restent en $b$ quel que soit le pas.
+
+</Theorem>
+
+La convergence obtenue est géométrique : quand $0<\eta<2/a$, le facteur $|1-\eta a|$ est inférieur à $1$. Plus il est proche de $1$, plus cette garantie est lente. La preuve intégrale est accessible directement ci-dessous.
+
+</CourseSection>
+
+<Proof eyebrow="03 / Démonstration" title="Suivre l’erreur plutôt que la position" intro="Démontrons le théorème 2 pour tous les départs et tous les pas positifs.">
+
+<ProofStep title="Trouver le minimum" open>
+
+Comme $a>0$, $f(x)=\frac a2(x-b)^2\geq0$, avec égalité exactement si $x=b$. Le minimum global est donc $0$, atteint uniquement en $b$.
+
+</ProofStep>
+
+<ProofStep title="Calculer la récurrence">
+
+La dérivée est $f'(x)=a(x-b)$. En soustrayant $b$ à la règle de descente, on obtient $x_{k+1}-b=(1-\eta a)(x_k-b)$. Par récurrence, $x_k-b=(1-\eta a)^k(x_0-b)$ pour tout $k\geq0$.
+
+</ProofStep>
+
+<ProofStep title="Étudier le facteur géométrique">
+
+Posons $q=1-\eta a$. Si $|q|<1$, les puissances $q^k$ tendent vers $0$ ; cette condition équivaut à $0<\eta<2/a$. Si $q=0$, soit $\eta=1/a$, le premier pas atteint $b$. Si $q=-1$, soit $\eta=2/a$, les erreurs alternent. Si $q<-1$, soit $\eta>2/a$, leur valeur absolue croît sans borne, sauf si l’erreur initiale est nulle. Le cas $q=1$ est exclu par $\eta>0$ et $a>0$.
+
+</ProofStep>
+
+<FullProof slot="full">
+
+**Preuve intégrale du théorème 2.** Pour tout $x$, le carré $(x-b)^2$ est positif ou nul et ne s’annule qu’en $b$. Comme $a>0$, $f(x)\geq0=f(b)$, avec égalité seulement pour $x=b$ : le minimum global est unique.
+
+On a $f'(x)=a(x-b)$. La règle de descente donne donc
+
+$$
+x_{k+1}-b=x_k-b-\eta a(x_k-b)=(1-\eta a)(x_k-b).
+$$
+
+Posons $q=1-\eta a$. À $k=0$, $x_0-b=q^0(x_0-b)$. Si la formule vaut au rang $k$, la récurrence donne $x_{k+1}-b=q^{k+1}(x_0-b)$. Par récurrence, elle vaut pour tout entier $k\geq0$.
+
+Si $x_0=b$, cette formule donne $x_k=b$ pour tout $k$. Supposons désormais $x_0\ne b$. Si $0<\eta<2/a$, alors $-1<q<1$ et la suite géométrique $q^k$ tend vers $0$ ; ainsi $x_k\to b$. Si $\eta=1/a$, $q=0$ et $x_1=b$. Si $\eta=2/a$, $q=-1$ : les erreurs successives valent alternativement $x_0-b$ et son opposé. Ces valeurs distinctes empêchent la convergence. Si $\eta>2/a$, alors $q<-1$ et $|x_k-b|=|q|^k|x_0-b|$ tend vers l’infini. Ces cas épuisent les pas positifs et prouvent l’équivalence annoncée.
+
+</FullProof>
+
+</Proof>
+
+<CourseSection id="connexions" eyebrow="04 / Connexions" title="De la suite géométrique à l’apprentissage">
+
+### Suites géométriques — lien mathématique démontré
+
+La leçon 03 étudie les suites géométriques. Ici l’erreur $x_k-b$ en est une : son facteur est $1-\eta a$. Cette identité, démontrée ci-dessus, explique exactement la convergence ou l’échec dans ce modèle. Pour $0<\eta<2/a$, la différence des valeurs objectives vérifie aussi $f(x_k)-f(b)=\frac a2|1-\eta a|^{2k}(x_0-b)^2$.
+
+### Apprentissage automatique — application
+
+Un modèle peut posséder des paramètres $\theta$ et une perte $\ell(\theta;z_i)$ sur chaque donnée d’entraînement $z_i$. On peut chercher à minimiser la moyenne de ces pertes, éventuellement augmentée d’une pénalisation. Pour une perte différentiable, la descente de gradient peut servir à ajuster les paramètres. Une faible perte sur les données d’entraînement ne garantit cependant ni une faible erreur sur des données nouvelles, ni l’absence de biais. L’objectif, les données et le modèle choisis déterminent ce qui est optimisé.
+
+La **rétropropagation** est une manière de calculer les dérivées d’une fonction composée en appliquant la règle de dérivation des fonctions composées de la sortie vers les paramètres. Par exemple, pour $u=\theta x$, $\ell=(u-y)^2$, avec $x,y$ fixés, on obtient $\partial\ell/\partial u=2(u-y)$ puis $\partial\ell/\partial\theta=2(u-y)x$. Ce calcul fournit un gradient ; une règle d’optimisation l’utilise ensuite pour modifier les paramètres. Le théorème 2 ne garantit pas la convergence globale d’un réseau de neurones général, dont l’objectif peut être non convexe.
+
+</CourseSection>
+
+<CourseSection id="exercices" eyebrow="05 / Exercices" title="Tester les hypothèses">
+
+<Exercise number="1" name="Trois pas pour une parabole" level="Application" id="exercice-pas">
+
+Pour $f(x)=(x-2)^2$ et $x_0=0$, déterminez le comportement des itérés pour $\eta=1/4$, $1/2$ et $1$. Précisez le facteur de l’erreur dans chaque cas.
+
+<Hint>
+
+Écrivez $f$ sous la forme $\frac a2(x-b)^2$ et utilisez le théorème 2.
+
+</Hint>
+
+<Solution>
+
+Ici $a=2$ et $b=2$. Les facteurs sont respectivement $1/2$, $0$ et $-1$. Dans le premier cas, $x_k=2-2(1/2)^k$ converge vers $2$. Dans le deuxième, $x_1=2$ et les points suivants restent en $2$. Dans le troisième, les points alternent entre $0$ et $4$ et ne convergent pas.
+
+</Solution>
+
+</Exercise>
+
+<Exercise number="2" name="Stationnaire ne suffit pas" level="Raisonnement" id="exercice-stationnaire">
+
+Pour $f(x)=x^3$, trouvez les points stationnaires. Le point trouvé est-il un minimum local ? Que produit la descente de gradient si elle part de ce point ?
+
+<Hint>
+
+Comparez les valeurs de $f$ en $0$ et en des points négatifs arbitrairement proches.
+
+</Hint>
+
+<Solution>
+
+$f'(x)=3x^2$ s’annule uniquement en $0$. Or, pour tout $x<0$, $f(x)<0=f(0)$ ; il existe de tels $x$ arbitrairement proches de $0$. Ce n’est donc pas un minimum local. Partant de $x_0=0$, la règle donne $x_k=0$ pour tout $k$, quel que soit le pas : l’algorithme reste au point stationnaire.
+
+</Solution>
+
+</Exercise>
+
+<Exercise number="3" name="Convexité et existence" level="Raisonnement" id="exercice-convexite">
+
+Montrez directement que $f(x)=x^2$ est convexe sur $\mathbb{R}$. La fonction $g(x)=x$ sur $\mathbb{R}$ est-elle convexe et possède-t-elle un minimum global ?
+
+<Hint>
+
+Développez $(1-t)x^2+ty^2-((1-t)x+ty)^2$.
+
+</Hint>
+
+<Solution>
+
+Pour $t\in[0,1]$, la différence indiquée vaut $t(1-t)(x-y)^2\geq0$ : $f$ est convexe. Pour $g$, les deux membres de l’inégalité de convexité sont égaux, donc $g$ est convexe. Mais pour tout $x$, $g(x-1)<g(x)$ : elle n’a pas de minimum global. La convexité seule ne garantit pas l’existence.
+
+</Solution>
+
+</Exercise>
+
+<Exercise number="4" name="Calculer avant d’optimiser" level="Approfondissement" id="exercice-composition">
+
+Avec $x=2$, $y=1$ et $\ell(\theta)=(\theta x-y)^2$, calculez la dérivée et un pas de descente depuis $\theta_0=0$ avec $\eta=1/4$. Comparez le résultat au minimum de cette perte.
+
+<Hint>
+
+Utilisez la règle de composition donnée dans les connexions, puis reconnaissez un carré.
+
+</Hint>
+
+<Solution>
+
+$\ell'(\theta)=2(2\theta-1)\times2=8\theta-4$. Ainsi $\theta_1=0-(1/4)(-4)=1$. Le minimum vaut $0$ et est atteint en $\theta=1/2$. Ici $\ell(0)=\ell(1)=1$ : le pas choisi fait alterner $0$ et $1$ au lieu d’atteindre le minimum. En effet $\ell(\theta)=4(\theta-1/2)^2$, donc $a=8$ et $\eta=2/a$.
+
+</Solution>
+
+</Exercise>
+
+</CourseSection>
+
+<CourseSection id="reconstruction" eyebrow="06 / Reconstruction" title="Recomposer le raisonnement">
+
+Sans regarder les solutions, choisissez un domaine, une fonction et un point initial, puis répondez :
+
+1. Quel est l’objectif, quels sont les points admissibles et le minimum est-il atteint ?
+2. Comment distinguer un minimum local, un minimum global et un point stationnaire ?
+3. Quelle hypothèse permet de conclure qu’un minimum local est global ? Garantit-elle son existence ?
+4. Pour une parabole $\frac a2(x-b)^2$, retrouvez la récurrence de l’erreur et les trois régimes du pas. Pourquoi un essai numérique ne suffit-il pas à établir ces régimes ?
+5. Dans une application à l’apprentissage, que calcule la rétropropagation et que reste-t-il à choisir pour effectuer une mise à jour ?
+
+</CourseSection>

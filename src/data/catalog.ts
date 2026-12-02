@@ -1,11 +1,15 @@
+// Order of the library filter. Mathematics first, then the computer-science track.
+export const domains = ['Algèbre', 'Géométrie', 'Analyse', 'Informatique'] as const;
+export type Domain = typeof domains[number];
+
 export interface LessonEntry {
   id: string;
   title: string;
-  domain: 'Algèbre' | 'Géométrie' | 'Analyse';
+  domain: Domain;
   status: 'validated' | 'prototype' | 'planned';
   href?: string;
   number: string;
-  visual: 'square' | 'orbit' | 'wave';
+  visual: 'square' | 'orbit' | 'wave' | 'tape';
 }
 
 // Navigation metadata only. No scientific explanations or lesson text here.
@@ -26,6 +30,10 @@ export const lessons: readonly LessonEntry[] = [
   { id: 'polynomes-division-racines', title: 'Polynômes, division & racines', domain: 'Algèbre', status: 'validated', href: '/cours/polynomes-division-racines/', number: '14', visual: 'orbit' },
   { id: 'irreductibilite-polynomes', title: 'Polynômes irréductibles & racines', domain: 'Algèbre', status: 'validated', href: '/cours/irreductibilite-polynomes/', number: '15', visual: 'square' },
   { id: 'corps-finis', title: 'Corps finis & polynômes irréductibles', domain: 'Algèbre', status: 'validated', href: '/cours/corps-finis/', number: '16', visual: 'wave' },
+  // Computer-science track (numbered I1, I2…).
+  { id: 'calculabilite-arret', title: 'Calculabilité & problème de l’arrêt', domain: 'Informatique', status: 'validated', href: '/cours/calculabilite-arret/', number: 'I1', visual: 'tape' },
+  { id: 'theorie-information', title: 'Information, entropie & compression', domain: 'Informatique', status: 'validated', href: '/cours/theorie-information/', number: 'I2', visual: 'tape' },
+  { id: 'optimisation-descente-gradient', title: 'Optimisation & descente de gradient', domain: 'Informatique', status: 'validated', href: '/cours/optimisation-descente-gradient/', number: 'I3', visual: 'tape' },
 ];
 
 export function filterLessons(query: string, domain: string): readonly LessonEntry[] {

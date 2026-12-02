@@ -505,6 +505,12 @@ section,[id] {
   color:#586c78;
 }
 
+.tone-tape .lesson-art {
+  --tone-ink:#4a4566;
+  background:#eae9f0;
+  color:#5e5a7d;
+}
+
 .lesson-number {
   position:absolute;
   left:19px;
@@ -1021,6 +1027,11 @@ input[type=search] {
 .map-node-4 {
   left:24%;
   top:72%;
+}
+
+.map-node-5 {
+  left:47%;
+  top:54%;
 }
 
 .atlas-sidebar {

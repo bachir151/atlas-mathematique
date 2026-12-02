@@ -25,7 +25,7 @@ from browser_p5 import (  # noqa: E402
     ROOT, CheckSkipped, Driver, EnvironmentBlocked, QuietHandler, WebDriverError, free_port, wait_for,
 )
 
-PAGES = ['/', '/atlas/', '/bibliotheque/', '/cours/groupes-rotations/', '/cours/mediatrices-reflexions/', '/cours/suites-geometriques-sommes-infinies/', '/cours/sous-groupes-entiers/', '/cours/groupes-cycliques/', '/cours/morphismes-isomorphismes/', '/cours/groupes-quotients/', '/cours/permutations-cycles/', '/cours/actions-orbites-stabilisateurs/', '/cours/lagrange-conjugaison/', '/cours/anneaux-corps/', '/cours/ideaux-multiples/', '/cours/anneaux-quotients-morphismes/', '/cours/polynomes-division-racines/', '/cours/irreductibilite-polynomes/', '/cours/corps-finis/', '/experiences/p5/', '/404.html']
+PAGES = ['/', '/atlas/', '/bibliotheque/', '/cours/groupes-rotations/', '/cours/mediatrices-reflexions/', '/cours/suites-geometriques-sommes-infinies/', '/cours/sous-groupes-entiers/', '/cours/groupes-cycliques/', '/cours/morphismes-isomorphismes/', '/cours/groupes-quotients/', '/cours/permutations-cycles/', '/cours/actions-orbites-stabilisateurs/', '/cours/lagrange-conjugaison/', '/cours/anneaux-corps/', '/cours/ideaux-multiples/', '/cours/anneaux-quotients-morphismes/', '/cours/polynomes-division-racines/', '/cours/irreductibilite-polynomes/', '/cours/corps-finis/', '/cours/calculabilite-arret/', '/cours/theorie-information/', '/cours/optimisation-descente-gradient/', '/experiences/p5/', '/404.html']
 # --drafts: serve the build that includes draft lessons (ATELIER_DRAFTS=1) and
 # run the site-wide accessibility checks on every lesson, plus the figures.
 DRAFTS = '--drafts' in sys.argv

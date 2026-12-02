@@ -1,0 +1,233 @@
+---
+title: "Information, entropie et compression"
+heading:
+  lead: "Information, entropie"
+  emphasis: "et compression."
+summary: "Mesurer l’incertitude d’une source finie, construire des codes sans préfixe et comprendre les limites de la compression sans perte."
+domain: "Informatique"
+number: "I2"
+breadcrumb: "Théorie de l’information"
+status: "validated"
+validation: "Décision de la direction du projet, 2 décembre 2026 (« je valide les trois leçons, publie-les » ; figures à développer séparément)"
+companion: false
+sections:
+  - { id: "exploration", label: "Exploration" }
+  - { id: "cours", label: "Le cours" }
+  - { id: "demonstration", label: "Démonstration" }
+  - { id: "preuve-integrale", label: "Preuve intégrale" }
+  - { id: "connexions", label: "Connexions" }
+  - { id: "exercices", label: "Exercices" }
+  - { id: "reconstruction", label: "À reconstruire" }
+---
+
+<CourseSection id="exploration" eyebrow="01 / Exploration" title="Tous les symboles méritent-ils la même place ?">
+
+**Pour commencer :** savoir manipuler des fractions, des sommes finies et des puissances. Nous utiliserons le logarithme en base deux, inverse de la fonction $x\mapsto 2^x$, ainsi que sa croissance et la règle $\log_2(ab)=\log_2 a+\log_2 b$. Les probabilités finies sont rappelées ci-dessous. La preuve utilise aussi une inégalité démontrée dans la leçon. Les leçons publiées sur les groupes et les morphismes familiarisent avec les ensembles, les fonctions et la composition ; elles ne sont pas indispensables au calcul.
+
+Une source produit les lettres $A,B,C,D$ avec les probabilités respectives $1/2,1/4,1/8,1/8$. Un code à deux bits par lettre convient toujours : $00,01,10,11$. Essayons plutôt $A\mapsto 0$, $B\mapsto 10$, $C\mapsto 110$, $D\mapsto 111$. Le message $ABCD$ devient $010110111$. À la lecture de gauche à droite, dès qu’un mot du code est reconnu, on peut s’arrêter et recommencer : aucun mot n’est le début d’un autre.
+
+Sur une longue suite dont les proportions correspondent exactement à ces probabilités, ce second code utilise en moyenne $1/2+2/4+3/8+3/8=7/4$ bit par lettre. Il ne raccourcit pas chaque message : $D$ passe de deux bits à trois. Peut-on descendre encore en moyenne ? Une observation sur quelques messages ne suffit pas à répondre pour tous les codes.
+
+</CourseSection>
+
+<CourseSection id="cours" eyebrow="02 / Le cours" title="De l’incertitude aux longueurs de code">
+
+<Definition number="1" name="Source finie et information">
+
+Une **loi de probabilité finie** sur un alphabet fini non vide $S$ associe à chaque symbole $x$ un réel $p(x)\geq 0$, avec $\sum_{x\in S}p(x)=1$. Pour un ensemble de symboles, sa probabilité est la somme des probabilités de ses éléments. L’espérance d’une quantité $f(x)$ est $\sum_x p(x)f(x)$. Les symboles de probabilité nulle sont impossibles dans ce modèle.
+
+Pour $p(x)>0$, l’**information propre** de l’événement $x$ est $I(x)=-\log_2 p(x)$ bits. L’**entropie** de la source est son information propre moyenne :
+
+$$
+H(p)=-\sum_{x\in S}p(x)\log_2 p(x).
+$$
+
+Les termes de probabilité nulle valent zéro par convention, conformément à la limite de $-t\log_2 t$ quand $t$ tend vers zéro par valeurs positives. Un événement certain apporte zéro bit d’information propre. Une probabilité petite donne une information propre grande ; cela mesure une surprise selon le modèle, non la valeur ou le sens du message.
+
+</Definition>
+
+<Example name="Une source à quatre lettres">
+
+Pour les probabilités de l’exploration, les informations propres valent respectivement $1,2,3,3$ bits. Leur moyenne est $H(p)=7/4$ bit par symbole. Pour quatre lettres équiprobables, elle vaut deux bits. Pour une lettre certaine, elle vaut zéro.
+
+</Example>
+
+<Definition number="2" name="Code binaire sans préfixe">
+
+Un code attribue à chaque symbole de $S$ un mot binaire fini distinct, éventuellement vide. Sa longueur $\ell(x)$ est son nombre de bits et sa longueur moyenne est $L=\sum_x p(x)\ell(x)$. Le code est **sans préfixe** si aucun mot attribué n’est le début d’un autre mot attribué. Le mot vide est préfixe de tout mot : il n’est donc possible que pour un alphabet à un seul symbole. Si le nombre de symboles émis est connu, même ce cas se décode sans ambiguïté.
+
+Pour un code sans préfixe, la concaténation se décode de gauche à droite en reconnaissant chaque mot dès qu’il est complet. Cette propriété suffit au décodage unique ; elle n’est pas nécessaire pour tous les codes uniquement décodables.
+
+</Definition>
+
+<Theorem kind="Théorème" number="1" name="Borne de l’entropie">
+
+Pour toute loi finie $p$ et tout code binaire sans préfixe de longueurs $\ell(x)$,
+
+$$
+H(p)\leq L=\sum_x p(x)\ell(x).
+$$
+
+Le code de l’exploration atteint l’égalité. La preuve progressive et la preuve intégrale ci-dessous établissent la borne, y compris lorsque certaines probabilités sont nulles.
+
+</Theorem>
+
+<Remark name="Une construction proche de la borne">
+
+Pour les symboles de probabilité positive, posons $\ell(x)=\lceil-\log_2 p(x)\rceil$, le plus petit entier supérieur ou égal à $-\log_2 p(x)$. Alors $\sum_x2^{-\ell(x)}\leq\sum_xp(x)=1$. On peut construire un code préfixe de ces longueurs : trions-les par ordre croissant, puis attribuons successivement le premier bloc libre de taille $2^{-\ell}$ parmi les intervalles dyadiques de $[0,1)$. Les longueurs précédentes étant au plus $\ell$, les blocs déjà occupés sont des unions de blocs de taille $2^{-\ell}$ ; leur longueur totale, augmentée de celle du bloc à placer, ne dépasse pas un. Un bloc libre existe donc. Les étiquettes binaires de ces intervalles sont sans préfixe, car les intervalles choisis sont disjoints.
+
+En omettant les symboles impossibles, ce code vérifie $H(p)\leq L<H(p)+1$. Pour un symbole certain, le mot vide donne $L=H=0$. Cette construction prouve l’existence d’un code proche de la borne ; elle ne prétend pas toujours fournir le meilleur code à un symbole.
+
+</Remark>
+
+<Example name="Coder des blocs">
+
+Supposons maintenant que les émissions successives sont **indépendantes et de même loi** $p$ : la probabilité d’un bloc $(x_1,\ldots,x_n)$ est le produit des $p(x_i)$. Son information propre est la somme des informations propres des lettres. En sommant sur tous les blocs, leur entropie vaut donc $nH(p)$ : chaque terme de position $i$ a pour moyenne $H(p)$, les autres probabilités se sommant à un.
+
+En appliquant la construction précédente aux blocs possibles de taille $n$, on obtient une longueur moyenne $L_n$ par bloc telle que $nH(p)\leq L_n<nH(p)+1$. Ainsi $H(p)\leq L_n/n<H(p)+1/n$. Le coût moyen par symbole se rapproche de l’entropie quand $n$ augmente. Le découpage en blocs et leur taille doivent être connus du décodeur ; le coût éventuel de transmission du modèle ou de la taille des données n’est pas compté ici.
+
+</Example>
+
+</CourseSection>
+
+<Proof eyebrow="03 / Démonstration" title="Pourquoi aucun code préfixe ne descend sous l’entropie" intro="Nous comparons les longueurs aux probabilités, sans supposer que celles-ci sont des puissances de deux.">
+  <ProofStep title="Compter les feuilles de l’arbre" open>
+
+Soit $m$ la plus grande longueur des mots. Chaque mot de longueur $\ell(x)$ est le début de $2^{m-\ell(x)}$ mots binaires de longueur $m$. Ces ensembles sont disjoints, sans quoi deux mots du code seraient comparables par préfixe. Il existe $2^m$ mots de longueur $m$, donc
+
+$$
+K=\sum_x2^{-\ell(x)}\leq1.
+$$
+
+C’est l’inégalité de Kraft, ici démontrée pour un code préfixe donné.
+
+  </ProofStep>
+  <ProofStep title="Établir une inégalité logarithmique">
+
+Pour $t>0$, $\ln t\leq t-1$, avec égalité seulement pour $t=1$ : la fonction $t-1-\ln t$ a pour dérivée $1-1/t$, négative avant $1$ et positive après. Elle atteint donc son minimum zéro en $1$. Ainsi $-\log_2 t\geq(1-t)/\ln 2$.
+
+  </ProofStep>
+  <ProofStep title="Comparer probabilités et longueurs">
+
+Pour $p(x)>0$, prenons $t=2^{-\ell(x)}/p(x)$, multiplions l’inégalité par $p(x)$ et additionnons. Le membre de gauche est $L-H(p)$, tandis que le membre de droite vaut $(1-\sum_{p(x)>0}2^{-\ell(x)})/\ln2$, positif ou nul par Kraft. Donc $L\geq H(p)$.
+
+  </ProofStep>
+  <FullProof slot="full">
+
+**Preuve intégrale du théorème 1.** Soit $m$ la longueur maximale des mots du code, y compris $m=0$ dans le cas du seul mot vide. Chaque mot de longueur $\ell(x)$ a exactement $2^{m-\ell(x)}$ prolongements de longueur $m$. Deux ensembles de prolongements sont disjoints : un prolongement commun rendrait l’un des deux mots préfixe de l’autre. En les comptant parmi les $2^m$ mots de longueur $m$, on obtient l’inégalité de Kraft $\sum_x2^{-\ell(x)}\leq1$.
+
+Pour $t>0$, la fonction $t-1-\ln t$ décroît jusqu’à $t=1$, puis croît, car sa dérivée est $1-1/t$. Son minimum est nul, donc $-\log_2 t\geq(1-t)/\ln 2$.
+
+Notons $P$ l’ensemble des symboles de probabilité strictement positive. Pour chaque $x\in P$, appliquons cette inégalité à $t=2^{-\ell(x)}/p(x)$, multiplions par $p(x)$ et additionnons :
+
+$$
+\sum_{x\in P}p(x)\log_2\frac{p(x)}{2^{-\ell(x)}}
+\geq\frac{1-\sum_{x\in P}2^{-\ell(x)}}{\ln 2}\geq0.
+$$
+
+La dernière inégalité découle de Kraft. Le membre de gauche vaut $\sum_{x\in P}p(x)\ell(x)+\sum_{x\in P}p(x)\log_2 p(x)=L-H(p)$ ; les symboles de probabilité nulle ne contribuent ni à $L$ ni à $H$. Ainsi $L\geq H(p)$.
+
+  </FullProof>
+</Proof>
+
+<CourseSection id="connexions" eyebrow="04 / Connexions" title="Prédire, coder, interpréter">
+
+### Prévision et divergence
+
+**Lien mathématique démontré.** Pour deux lois finies $p$ et $q$ sur le même alphabet, supposons $q(x)>0$ dès que $p(x)>0$. La perte logarithmique moyenne d’une prévision $q$ quand la loi réelle est $p$ est l’**entropie croisée** $H(p,q)=-\sum_{p(x)>0}p(x)\log_2q(x)$. Elle se décompose en $H(p,q)=H(p)+D(p\Vert q)$, où
+
+$$
+D(p\Vert q)=\sum_{p(x)>0}p(x)\log_2\frac{p(x)}{q(x)}.
+$$
+
+L’inégalité logarithmique de la preuve donne $D(p\Vert q)\geq(1-\sum_{p(x)>0}q(x))/\ln2\geq0$. L’égalité a lieu exactement si $q=p$ : l’égalité dans l’inégalité logarithmique impose $q(x)=p(x)$ sur le support de $p$, et ces valeurs totalisent déjà un. Si $q(x)=0$ pour un symbole de probabilité positive, la perte correspondante est infinie. Ainsi une prévision égale à la loi réelle minimise la perte moyenne **dans ce modèle**, sans garantir qu’on connaisse cette loi.
+
+### Compression et apprentissage
+
+**Application.** Une méthode de compression sans perte peut exploiter un modèle de probabilités pour attribuer des descriptions courtes aux données prévues comme fréquentes. Les coûts du modèle, des délimitations et du format comptent dans un fichier réel. Aucune borne ici ne garantit qu’un fichier individuel sera raccourci ; la borne porte sur une moyenne sous une loi donnée.
+
+**Application.** En apprentissage automatique, une perte logarithmique est parfois utilisée pour ajuster des probabilités prédites. Sa diminution sur les données observées ne prouve ni la compréhension du sens, ni la fiabilité sur des données nouvelles. La relation précédente concerne une moyenne sous une loi spécifiée, pas toutes les propriétés d’un système d’IA.
+
+</CourseSection>
+
+<CourseSection id="exercices" eyebrow="05 / Exercices" title="Calculer, décoder, mettre les hypothèses à l’épreuve">
+
+<Exercise number="1" name="Une source binaire" level="Découverte" id="exercice-binaire">
+
+Calculez l’entropie d’une source de deux symboles équiprobables, puis celle d’une source où le premier symbole est certain. Donnez un code préfixe atteignant chaque borne.
+
+<Hint>
+
+La longueur du mot vide est zéro. Dans le second cas, ne gardez que les symboles possibles.
+
+</Hint>
+
+<Solution>
+
+Pour $(1/2,1/2)$, $H=1$ bit et les mots $0,1$ ont une longueur moyenne égale à un. Pour la source certaine, $H=0$ ; sur l’alphabet réduit au seul symbole possible, le mot vide donne une longueur moyenne nulle si le nombre d’émissions est connu.
+
+</Solution>
+
+</Exercise>
+
+<Exercise number="2" name="Reconnaître un préfixe" level="Application" id="exercice-prefixe">
+
+Les mots $0,01,11$ forment-ils un code sans préfixe ? Pour $A\mapsto0$, $B\mapsto10$, $C\mapsto11$, décodez $010110$ et calculez la longueur moyenne si les probabilités sont $1/2,1/4,1/4$.
+
+<Hint>
+
+Cherchez si un mot commence par un autre, puis lisez jusqu’au premier mot complet.
+
+</Hint>
+
+<Solution>
+
+Le premier code n’est pas sans préfixe : $0$ commence $01$. Dans le second, aucun mot n’est préfixe d’un autre. La séparation est $0\,10\,11\,0$, soit $ABCA$. La longueur moyenne est $1/2+2/4+2/4=3/2$ bit. Ici l’entropie vaut aussi $3/2$ bit.
+
+</Solution>
+
+</Exercise>
+
+<Exercise number="3" name="Des longueurs impossibles" level="Raisonnement" id="exercice-kraft">
+
+Peut-on construire un code binaire sans préfixe à trois mots de longueurs $1,1,2$ ? Et de longueurs $1,2,2$ ?
+
+<Hint>
+
+Calculez la somme de Kraft. Pour le second cas, donnez explicitement les mots.
+
+</Hint>
+
+<Solution>
+
+La première somme vaut $1/2+1/2+1/4=5/4>1$ : Kraft interdit ce code. La seconde vaut un et les mots $0,10,11$ réalisent les longueurs demandées.
+
+</Solution>
+
+</Exercise>
+
+<Exercise number="4" name="Une mauvaise prévision" level="Approfondissement" id="exercice-prevision">
+
+Pour $p=(1/2,1/2)$ et $q=(1/4,3/4)$, calculez $H(p)$, $H(p,q)$ et $D(p\Vert q)$. Pourquoi la divergence est-elle strictement positive ?
+
+<Hint>
+
+Utilisez $\log_2 a+\log_2 b=\log_2(ab)$ et comparez les lois.
+
+</Hint>
+
+<Solution>
+
+$H(p)=1$, tandis que $H(p,q)=-\frac12\log_2(3/16)=2-\frac12\log_2 3$. Ainsi $D(p\Vert q)=1-\frac12\log_2 3>0$, puisque $3<4$. Les lois diffèrent, ce qui donne aussi la stricte positivité par le critère d’égalité établi dans les connexions.
+
+</Solution>
+
+</Exercise>
+
+</CourseSection>
+
+<CourseSection id="reconstruction" eyebrow="06 / Reconstruction" title="Retrouver la chaîne des idées">
+
+Sans regarder la preuve, expliquez pourquoi les prolongements de mots préfixes sont disjoints, puis retrouvez l’inégalité de Kraft. Comment l’inégalité logarithmique relie-t-elle cette contrainte à l’entropie ? Construisez ensuite un exemple où la borne est atteinte et expliquez pourquoi le codage par blocs se rapproche de la borne pour une source indépendante de même loi. Enfin, distinguez ce que la borne dit d’une moyenne de ce qu’elle permet de dire sur un fichier particulier.
+
+</CourseSection>

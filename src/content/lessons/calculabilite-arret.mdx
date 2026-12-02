@@ -1,0 +1,212 @@
+---
+title: "Calculabilité & problème de l’arrêt"
+heading:
+  lead: "Calculabilité"
+  emphasis: "et problème de l’arrêt."
+summary: "Construire un modèle de calcul, distinguer décider de reconnaître, puis démontrer qu’aucun programme général ne décide l’arrêt."
+domain: "Informatique"
+number: "I1"
+breadcrumb: "Calculabilité"
+status: "validated"
+validation: "Décision de la direction du projet, 2 décembre 2026 (« je valide les trois leçons, publie-les » ; figures à développer séparément)"
+companion: false
+sections:
+  - { id: "exploration", label: "Exploration" }
+  - { id: "cours", label: "Le cours" }
+  - { id: "demonstration", label: "Démonstration" }
+  - { id: "preuve-integrale", label: "Preuve intégrale" }
+  - { id: "connexions", label: "Connexions" }
+  - { id: "exercices", label: "Exercices" }
+  - { id: "reconstruction", label: "À reconstruire" }
+---
+
+<CourseSection id="exploration" eyebrow="01 / Exploration" title="Attendre suffit-il pour savoir ?">
+
+**Pour commencer :** savoir utiliser des ensembles, des fonctions et un raisonnement par contradiction. Les leçons 01 et 06 utilisent déjà transformations et composition de fonctions ; aucune connaissance des groupes n’est nécessaire ici. La découverte demande seulement de suivre des règles finies. La preuve et les exercices de réduction visent le début de licence.
+
+Imaginez deux procédures sur un entier naturel. La première retire une unité tant que le nombre est non nul, puis s’arrête. La seconde ajoute une unité indéfiniment. Sur l’entrée 3, la première passe par 3, 2, 1, 0 puis s’arrête ; la seconde passe par 3, 4, 5, 6 et continue. Pour cette seconde procédure, c’est la règle elle-même qui justifie qu’elle ne s’arrêtera pas, et non le seul fait de l’avoir observée longtemps.
+
+Prenons maintenant une procédure inconnue. Après un million d’étapes sans arrêt, elle pourrait s’arrêter à l’étape suivante ou continuer sans fin. Existe-t-il une procédure unique qui, recevant la description de **n’importe quelle** procédure et son entrée, répond toujours correctement si elle s’arrêtera ? Pour répondre, il faut préciser ce que sont une procédure et une entrée.
+
+</CourseSection>
+
+<CourseSection id="cours" eyebrow="02 / Le cours" title="Décrire un calcul sans supposer qu’il finit">
+
+<Definition number="1" name="Mots et machines">
+
+Un **mot** est une suite finie de symboles. Nous prenons les mots binaires comme entrées ; le mot vide est autorisé. Une machine de Turing déterministe possède un ruban infini dans les deux sens, découpé en cases, une tête qui lit une case et un nombre fini d’états. Son alphabet de ruban est fini et contient 0, 1 et un symbole blanc distinct. Initialement, le mot d’entrée occupe des cases consécutives, le reste du ruban est blanc et la tête se trouve sur le premier symbole, ou sur une case blanche si le mot est vide.
+
+Une table finie indique, pour chaque état non terminal et symbole lu, un nouveau symbole à écrire, un déplacement d’une case à gauche ou à droite et un nouvel état. La table est complète sur ces couples. Deux états terminaux distincts sont nommés **oui** et **non**. En les atteignant, la machine s’arrête. Une exécution peut ne jamais atteindre un état terminal. Chaque étape est déterminée par la configuration courante.
+
+</Definition>
+
+La mémoire et le temps sont non bornés dans ce modèle abstrait, mais chaque machine et chaque étape ont une description finie. Une machine réelle dispose de ressources finies. Les descriptions finies de machines peuvent être codées en mots binaires ; on fixe un codage effectif où l’on peut vérifier la validité d’une description, lire sa table et séparer deux mots codés ensemble. Un mot qui ne code pas une machine est traité comme une description invalide. On note $\langle M\rangle$ le code d’une machine $M$ et $\langle M,x\rangle$ un codage du couple formé par ce code et l’entrée $x$.
+
+Une machine universelle peut simuler chaque étape d’une machine décrite en entrée : elle lit sa table finie, conserve une représentation de son ruban et de sa tête, puis met à jour cette représentation selon la transition applicable. Répéter cette opération simule autant d’étapes que nécessaire. Les constructions de procédures ci-dessous utilisent cette simulation et des opérations finies sur les mots. Elles sont donc réalisables dans le modèle choisi.
+
+<Definition number="2" name="Fonction calculable, décision et reconnaissance">
+
+Une fonction partielle $f$ des mots binaires vers les mots binaires est **calculable** s’il existe une machine qui, sur toute entrée $x$ où $f(x)$ est définie, s’arrête avec $f(x)$ écrit selon une convention de sortie fixée ; lorsque $f(x)$ n’est pas définie, elle ne s’arrête pas. On peut convenir que le mot de sortie est le bloc binaire entre deux marqueurs sur le ruban. Une fonction totale est définie sur toute entrée.
+
+Un ensemble $A$ de mots est **décidable** si une machine s’arrête sur toute entrée et répond oui exactement pour les mots de $A$, non pour les autres. Il est **semi-décidable**, ou reconnaissable, si une machine atteint oui exactement pour les mots de $A$ ; hors de $A$, elle peut répondre non ou ne jamais s’arrêter. Un décideur est donc aussi un reconnaisseur.
+
+</Definition>
+
+<Example name="Une question décidable">
+
+L’ensemble des mots contenant au moins un 1 est décidable : la machine parcourt l’entrée de gauche à droite, répond oui dès qu’elle lit 1, et répond non au premier blanc si aucun 1 n’a été rencontré. L’entrée est finie : l’une de ces réponses est atteinte après un nombre fini d’étapes, y compris pour le mot vide.
+
+</Example>
+
+<Definition number="3" name="Le problème de l’arrêt">
+
+Soit $K$ l’ensemble des mots codant un couple $\langle M,x\rangle$ tel que la machine $M$ s’arrête sur l’entrée $x$, qu’elle réponde oui ou non. Les mots qui ne codent pas un tel couple sont hors de $K$.
+
+</Definition>
+
+L’ensemble $K$ est semi-décidable : vérifier d’abord le codage, répondre non s’il est invalide, puis simuler $M$ sur $x$ et répondre oui lorsque la simulation s’arrête. Si $M$ tourne indéfiniment, cette procédure tourne aussi indéfiniment. Elle ne constitue donc pas nécessairement un décideur.
+
+<Theorem kind="Théorème" number="1" name="Indécidabilité de l’arrêt">
+
+L’ensemble $K$ n’est pas décidable : aucune machine ne répond correctement, pour chaque description valide $\langle M,x\rangle$, si $M$ s’arrête sur $x$, tout en s’arrêtant elle-même sur toutes ces entrées.
+
+</Theorem>
+
+La preuve oppose à un décideur supposé une machine fabriquée à partir de lui. Elle utilise sa propre description comme donnée : une description est un mot comme un autre, et non une prédiction obtenue par observation.
+
+</CourseSection>
+
+<Proof eyebrow="03 / Démonstration" title="Une réponse retournée contre elle-même" intro="Construisons une contradiction, puis retrouvons l’argument complet ci-dessous.">
+  <ProofStep title="Supposer un décideur" open>
+
+Supposons qu’une machine $H$ s’arrête sur toute entrée valide $\langle M,x\rangle$ et réponde oui si et seulement si $M$ s’arrête sur $x$.
+
+  </ProofStep>
+  <ProofStep title="Fabriquer la machine contraire">
+
+Sur une entrée $w$, la machine $D$ vérifie si $w$ est le code d’une machine. Sinon, elle s’arrête. Sinon, elle exécute $H$ sur le couple $\langle M,w\rangle$ décrit par $w=\langle M\rangle$. Si $H$ répond oui, $D$ boucle sans fin ; si $H$ répond non, $D$ s’arrête. Puisque $H$ termine et que les autres opérations sont effectives, $D$ est une machine de notre modèle.
+
+  </ProofStep>
+  <ProofStep title="Donner à la machine son propre code">
+
+Posons $d=\langle D\rangle$. Si $H$ répond oui sur $\langle D,d\rangle$, elle prédit que $D$ s’arrête sur $d$, mais $D$ boucle. Si $H$ répond non, elle prédit que $D$ boucle sur $d$, mais $D$ s’arrête. Dans les deux cas, $H$ se trompe.
+
+  </ProofStep>
+  <FullProof slot="full">
+
+**Preuve intégrale du théorème 1.** Supposons qu’il existe une machine $H$ qui, pour toute machine $M$ et tout mot $x$, s’arrête sur $\langle M,x\rangle$ et répond oui exactement lorsque $M$ s’arrête sur $x$.
+
+Construisons une machine $D$. Sur l’entrée $w$, elle vérifie d’abord si $w$ code une machine ; si ce n’est pas le cas, elle s’arrête. Sinon, $w=\langle M\rangle$ pour une machine $M$ et $D$ construit $\langle M,w\rangle$, puis simule $H$ sur ce couple. Si $H$ répond oui, $D$ entre dans une boucle infinie ; si $H$ répond non, $D$ s’arrête. Le codage, la simulation et les deux comportements finaux sont effectifs, donc $D$ est une machine du modèle. Par hypothèse, l’appel à $H$ termine sur le couple valide construit.
+
+Soit $d=\langle D\rangle$. Le couple $\langle D,d\rangle$ est valide et $H$ y termine. Si elle répond oui, sa correction affirme que $D$ s’arrête sur $d$ ; pourtant la règle de $D$ la fait boucler. Si elle répond non, sa correction affirme que $D$ ne s’arrête pas sur $d$ ; pourtant la règle de $D$ la fait s’arrêter. Les deux réponses sont impossibles. L’hypothèse d’existence de $H$ est donc fausse, et $K$ n’est pas décidable.
+
+</FullProof>
+</Proof>
+
+<CourseSection id="connexions" eyebrow="04 / Connexions" title="Transporter une impossibilité">
+
+### Réduction entre problèmes — lien mathématique démontré
+
+Pour deux ensembles de mots $A$ et $B$, une **réduction calculable** de $A$ vers $B$ est une fonction totale calculable $r$ telle que, pour tout mot $x$, $x\in A$ si et seulement si $r(x)\in B$. Si $B$ est décidable, alors $A$ l’est : calculer $r(x)$, ce qui termine, puis appliquer le décideur de $B$, qui termine aussi. Par contraposée, si $A$ est indécidable et se réduit à $B$, alors $B$ est indécidable. Le sens de la flèche compte : on transforme les instances de $A$ en instances de $B$.
+
+### Vérifier des programmes — application
+
+Le théorème exclut un outil qui décide toujours correctement l’arrêt de tous les programmes représentables dans ce modèle et de toutes leurs entrées. Il n’interdit pas de prouver l’arrêt de programmes particuliers, ni de décider certaines classes restreintes, ni de construire des outils qui répondent « inconnu » ou ne terminent pas dans certains cas. Par exemple, la procédure qui retire une unité à un entier naturel positif termine, car l’entier décroît jusqu’à zéro.
+
+### Dialogue avec les modèles de calcul — portée
+
+Le résultat est établi ici pour les machines définies dans cette leçon. La thèse de Church-Turing, selon laquelle ce modèle capture les calculs mécaniques effectifs au sens informel, est une proposition sur le rapport entre une notion informelle et un modèle mathématique ; elle n’est pas un théorème démontré par la diagonalisation. Aucun résultat sur les capacités d’une intelligence artificielle particulière n’en découle sans préciser son modèle et la tâche considérée.
+
+</CourseSection>
+
+<CourseSection id="exercices" eyebrow="05 / Exercices" title="Suivre, reconnaître, réduire">
+
+<Exercise number="1" name="Un temps d’attente" level="Découverte" id="exercice-attente">
+
+Une simulation n’a pas atteint d’état terminal après 100 étapes. Peut-on conclure qu’elle ne s’arrêtera jamais ? Donnez deux comportements compatibles avec cette observation.
+
+<Hint>
+
+Imaginez un compteur d’étapes, puis comparez deux règles après l’étape 100.
+
+</Hint>
+
+<Solution>
+
+Non. Une machine peut compter jusqu’à 101 puis s’arrêter ; une autre peut répéter indéfiniment un déplacement alterné. Toutes deux peuvent avoir effectué 100 étapes sans s’arrêter. Une observation finie seule ne distingue pas ces deux cas.
+
+</Solution>
+
+</Exercise>
+
+<Exercise number="2" name="Deux reconnaisseurs" level="Raisonnement" id="exercice-complement">
+
+Montrez qu’un ensemble $A$ est décidable si et seulement si $A$ et son complément sont tous deux semi-décidables.
+
+<Hint>
+
+Simulez alternativement une étape de chaque reconnaisseur sur la même entrée. Que garantit l’appartenance à l’un des deux ensembles ?
+
+</Hint>
+
+<Solution>
+
+Si $A$ est décidable, son décideur reconnaît $A$ et, en échangeant oui et non, décide donc reconnaît son complément. Réciproquement, supposons disposer de reconnaisseurs de $A$ et de son complément. Sur l’entrée $x$, simulons alternativement une étape de chacun, en conservant leurs configurations. Dès que le premier répond oui, répondons oui ; dès que le second répond oui, répondons non. Si l’un répond non, cessons simplement de le simuler et poursuivons l’autre. Exactement l’un des deux ensembles contient $x$ : son reconnaisseur finit donc par répondre oui, et l’autre ne répond jamais oui. La procédure termine et sa réponse est correcte. Elle décide $A$.
+
+</Solution>
+
+</Exercise>
+
+<Exercise number="3" name="Le complément de l’arrêt" level="Application" id="exercice-non-arret">
+
+Le complément de $K$ est-il semi-décidable ? Justifiez votre réponse à partir du théorème 1 et de l’exercice 2.
+
+<Hint>
+
+$K$ est lui-même semi-décidable.
+
+</Hint>
+
+<Solution>
+
+Non. Si son complément était semi-décidable, l’exercice 2 et la semi-décidabilité de $K$ donneraient un décideur de $K$. Cela contredirait le théorème 1. Le complément comprend aussi les codages invalides ; ceux-ci sont effectivement reconnaissables, mais cela ne résout pas le cas des machines valides qui ne s’arrêtent pas.
+
+</Solution>
+
+</Exercise>
+
+<Exercise number="4" name="Réduire l’arrêt à une autre question" level="Approfondissement" id="exercice-reduction">
+
+Soit $B$ l’ensemble des codes de machines qui s’arrêtent sur le mot vide. Construisez une réduction calculable de $K$ vers $B$, puis concluez que $B$ est indécidable. Traitez aussi les entrées qui ne codent pas un couple valide.
+
+<Hint>
+
+À partir de $\langle M,x\rangle$, construisez une machine qui ignore son entrée et simule $M$ sur $x$. Pour un code invalide, renvoyez le code d’une machine qui boucle toujours.
+
+</Hint>
+
+<Solution>
+
+Pour un couple valide $\langle M,x\rangle$, la transformation produit le code d’une machine $N$ contenant les données finies $\langle M\rangle$ et $x$ : sur toute entrée, $N$ l’ignore, prépare $x$ et simule $M$ sur $x$, puis s’arrête exactement si cette simulation s’arrête. Ce code se construit effectivement à partir du couple. Pour un mot invalide, la transformation renvoie le code fixe d’une machine qui boucle sur toute entrée. Elle termine dans les deux cas et est donc totale calculable.
+
+Pour tout mot $w$, on a $w\in K$ si et seulement si le code produit appartient à $B$ : pour un couple valide, c’est la définition de $N$ ; pour un mot invalide, les deux appartenances sont fausses. C’est une réduction de $K$ vers $B$. Si $B$ était décidable, la proposition de la section « Connexions » rendrait $K$ décidable, contrairement au théorème 1. Donc $B$ est indécidable.
+
+</Solution>
+
+</Exercise>
+
+</CourseSection>
+
+<CourseSection id="reconstruction" eyebrow="06 / Reconstruction" title="Refaire le chemin">
+
+Sans regarder la preuve, expliquez à quelqu’un les étapes suivantes.
+
+1. Quelles données finies définissent une machine et pourquoi son exécution peut-elle néanmoins être infinie ?
+2. Quelle différence existe entre ne pas encore avoir vu un arrêt et avoir démontré qu’il n’y en aura jamais ?
+3. Pourquoi un reconnaisseur de $K$ ne décide-t-il pas nécessairement $K$ ?
+4. Quelle réponse de $H$ fait boucler $D$, et pourquoi son propre code crée-t-il une contradiction dans les deux cas ?
+5. Dans une réduction de $A$ vers $B$, pourquoi la transformation doit-elle être totale et dans quel sens l’indécidabilité se transmet-elle ?
+
+La simulation permet de reconnaître les arrêts observés. La diagonalisation démontre que cette observation ne peut pas être complétée par un décideur universel. Une réduction permet ensuite de transporter cette impossibilité vers d’autres questions précisément formulées.
+
+</CourseSection>
